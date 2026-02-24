@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Score Clustering</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="card">
+    <h2>Student Score Clustering 💯</h2>
+
+    <p style="text-align:center; font-size:14px; color:#555;">
+        This model groups students based on Math, Reading, and Writing scores.
+    </p>
+
+    <form method="post">
+        <span>🧮 Math Score</span>
+        <input name="math" placeholder="Math Score" required>
+        <span>📖 Reading Score</span>
+        <input name="reading" placeholder="Reading Score" required>
+        <span>✍ Writing Score</span>
+        <input name="writing" placeholder="Writing Score" required>
+        <button>Cluster</button>
+    </form>
+
+    {% if cluster is not none %}
+        <div class="result">
+            Cluster {{ cluster }}<br><br>
+
+            {% if cluster == 0 %}
+                 <b>Low Performance</b><br>
+            {% elif cluster == 1 %}
+                 <b>Average Performance</b><br>
+            {% elif cluster == 2 %}
+                 <b>High Performance</b><br>
+            {% elif cluster == 3 %}
+                 <b>Excellent Performance</b><br>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <div class="link">
+        <a href="/menu">☰ Back to menu</a>
+    </div>
+</div>
+</body>
+</html>

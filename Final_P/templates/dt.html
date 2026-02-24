@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hypertension Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="card">
+    <h2>Hypertension Prediction 🩺</h2>
+    <form method="post">
+        <span>🧂 Salt Intake</span>
+        <input name="salt" placeholder="Salt Intake" required>
+        <span>🤯 Stress Score</span>
+        <input name="stress" placeholder="Stress Score" required>
+        <span>⚖️ BMI</span>
+        <input name="bmi" placeholder="BMI" required>
+        <span>🏋 Exercise</span>
+        <input name="exercise" placeholder="Exercise Level (0/1)" required>
+        <span>🚬 Smoking</span>
+        <input name="smoking" placeholder="Smoking Status (0/1)" required>
+        <button>Predict</button>
+    </form>
+
+    {% if result %}
+        <div class="result">{{ result }}</div>
+    {% endif %}
+
+    <div class="link">
+        <a href="/menu">☰ Back to menu</a>
+    </div>
+</div>
+</body>
+</html>
